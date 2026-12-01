@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import type * as Leaflet from 'leaflet';
 import { Crosshair } from 'lucide-react';
+
+type LeafletWindow = Window & { L?: typeof Leaflet };
 
 export interface OptimizedStopItem {
   step: number;
@@ -34,8 +37,8 @@ export default function RouteOptimizationMap({
   const [mapReady, setMapReady] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const mapRef = useRef<HTMLDivElement | null>(null);
-  const mapInstanceRef = useRef<any>(null);
-  const boundsRef = useRef<any>(null);
+  const mapInstanceRef = useRef<Leaflet.Map | null>(null);
+  const boundsRef = useRef<Leaflet.LatLngBounds | null>(null);
   const singlePointRef = useRef<[number, number] | null>(null);
 
   // Sync with Driver Night Mode (html.driver-dark)
@@ -71,11 +74,12 @@ export default function RouteOptimizationMap({
         script.onload = () => setMapReady(true);
         document.head.appendChild(script);
       } else {
-        if ((window as any).L) {
+        const leafletWin = window as LeafletWindow;
+        if (leafletWin.L) {
           setMapReady(true);
         } else {
           const interval = setInterval(() => {
-            if ((window as any).L) {
+            if (leafletWin.L) {
               clearInterval(interval);
               setMapReady(true);
             }
@@ -90,7 +94,7 @@ export default function RouteOptimizationMap({
   // Render or Update Map
   useEffect(() => {
     if (!mapReady || !mapRef.current) return;
-    const L = (window as any).L;
+    const L = (window as LeafletWindow).L;
     if (!L) return;
 
     // Destroy previous map instance if exists
@@ -99,7 +103,7 @@ export default function RouteOptimizationMap({
       mapInstanceRef.current = null;
     }
 
-    const defaultCenter = origin
+    const defaultCenter: [number, number] = origin
       ? [origin.lat, origin.lng]
       : stops.length > 0
       ? [stops[0].lat, stops[0].lng]
