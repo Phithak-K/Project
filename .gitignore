@@ -18,3 +18,9 @@ system_architecture.svg
 ~*.tmp
 *.tmp
 scratch
+
+# Internal AI notes & docs
+AGENTS.md
+CLAUDE.md
+walkthrough.md
+concept_vs_codebase.md
