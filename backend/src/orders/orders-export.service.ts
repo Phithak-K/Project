@@ -31,6 +31,21 @@ function parseBangkokDateFilter(startDate?: string, endDate?: string) {
 export class OrdersExportService {
   constructor(private prisma: PrismaService) {}
 
+  /**
+   * หาพาธไฟล์ฟอนต์ให้ใช้งานได้ทั้งตอนรัน dev (ts-node / nest start),
+   * production build (dist/ หรือ dist/src/), และเมื่อรันจาก root ของ monorepo
+   */
+  resolveFontPath(fontFileName: string): string | null {
+    const candidates = [
+      path.join(process.cwd(), 'assets', 'fonts', fontFileName),
+      path.join(process.cwd(), 'backend', 'assets', 'fonts', fontFileName),
+      path.resolve(__dirname, '..', 'assets', 'fonts', fontFileName),
+      path.resolve(__dirname, '..', '..', 'assets', 'fonts', fontFileName),
+      path.resolve(__dirname, '..', '..', '..', 'assets', 'fonts', fontFileName),
+    ];
+    return candidates.find((p) => fs.existsSync(p)) ?? null;
+  }
+
   // ==== ✅ SME Feature: Export รายการออเดอร์เป็น CSV ====
   async exportOrdersCsv(
     merchantId: number,
@@ -130,25 +145,15 @@ export class OrdersExportService {
 
     doc.pipe(res);
 
-    // Register Thai Font
-    const regularFontPath = path.join(
-      process.cwd(),
-      'assets',
-      'fonts',
-      'Kanit-Regular.ttf',
-    );
-    const boldFontPath = path.join(
-      process.cwd(),
-      'assets',
-      'fonts',
-      'Kanit-Bold.ttf',
-    );
+    // Register Thai Font (รองรับทั้ง dev และ production build จาก dist/)
+    const regularFontPath = this.resolveFontPath('Kanit-Regular.ttf');
+    const boldFontPath = this.resolveFontPath('Kanit-Bold.ttf');
 
-    if (fs.existsSync(regularFontPath)) {
+    if (regularFontPath) {
       doc.registerFont('Kanit', regularFontPath);
       doc.font('Kanit');
     }
-    if (fs.existsSync(boldFontPath)) {
+    if (boldFontPath) {
       doc.registerFont('Kanit-Bold', boldFontPath);
     }
 
@@ -157,9 +162,9 @@ export class OrdersExportService {
     doc.moveDown(1);
 
     // Store Info
-    if (fs.existsSync(boldFontPath)) doc.font('Kanit-Bold');
+    if (boldFontPath) doc.font('Kanit-Bold');
     doc.fontSize(14).text('ข้อมูลร้านค้า (Merchant)');
-    if (fs.existsSync(regularFontPath)) doc.font('Kanit');
+    if (regularFontPath) doc.font('Kanit');
     doc
       .fontSize(12)
       .text(`ร้าน: ${order.merchant?.storeName || 'SwiftPath Shop'}`);
@@ -167,18 +172,18 @@ export class OrdersExportService {
     doc.moveDown(1);
 
     // Customer Info
-    if (fs.existsSync(boldFontPath)) doc.font('Kanit-Bold');
+    if (boldFontPath) doc.font('Kanit-Bold');
     doc.fontSize(14).text('ข้อมูลผู้รับ (Receiver)');
-    if (fs.existsSync(regularFontPath)) doc.font('Kanit');
+    if (regularFontPath) doc.font('Kanit');
     doc.fontSize(12).text(`ชื่อผู้รับ: ${order.receiverName}`);
     doc.text(`เบอร์โทร: ${order.receiverPhone}`);
     doc.text(`ที่อยู่จัดส่ง: ${order.address}`);
     doc.moveDown(1);
 
     // Order Info
-    if (fs.existsSync(boldFontPath)) doc.font('Kanit-Bold');
+    if (boldFontPath) doc.font('Kanit-Bold');
     doc.fontSize(14).text('รายละเอียดคำสั่งซื้อ (Order Details)');
-    if (fs.existsSync(regularFontPath)) doc.font('Kanit');
+    if (regularFontPath) doc.font('Kanit');
     doc.fontSize(12).text(`หมายเลขติดตาม (Tracking): ${order.trackingNumber}`);
     doc.text(
       `วันที่สร้าง: ${new Date(order.createdAt).toLocaleString('th-TH', { timeZone: CHART_TZ })}`,
@@ -189,11 +194,11 @@ export class OrdersExportService {
     const startY = doc.y;
     doc.rect(50, startY, 495, 25).fillAndStroke('#f3f4f6', '#d1d5db');
     doc.fillColor('#111827');
-    if (fs.existsSync(boldFontPath)) doc.font('Kanit-Bold');
+    if (boldFontPath) doc.font('Kanit-Bold');
     doc.text('รายการสินค้า (Item)', 60, startY + 7);
     doc.text('จำนวน (Qty)', 350, startY + 7);
     doc.text('ราคา (Price)', 420, startY + 7, { width: 70, align: 'right' });
-    if (fs.existsSync(regularFontPath)) doc.font('Kanit');
+    if (regularFontPath) doc.font('Kanit');
 
     // Items List
     let currentY = startY + 30;
@@ -225,7 +230,7 @@ export class OrdersExportService {
     currentY += 10;
 
     // Total Amount
-    if (fs.existsSync(boldFontPath)) doc.font('Kanit-Bold');
+    if (boldFontPath) doc.font('Kanit-Bold');
     doc.text('รวมสุทธิ (Total Amount):', 300, currentY);
     doc.text(
       `฿${Number(order.totalPrice || order.price).toLocaleString('th-TH', { minimumFractionDigits: 2 })}`,
