@@ -22,3 +22,9 @@ friends-papers/
 *.pptx
 slides_assets/
 *.png
+
+# Internal AI notes & docs
+AGENTS.md
+CLAUDE.md
+walkthrough.md
+concept_vs_codebase.md
