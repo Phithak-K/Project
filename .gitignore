@@ -22,3 +22,7 @@ friends-papers/
 *.pptx
 slides_assets/
 *.png
+
+# Logs & Error outputs
+*_error.txt
+*.log
