@@ -26,3 +26,9 @@ slides_assets/
 # Logs & Error outputs
 *_error.txt
 *.log
+
+# Internal AI notes & docs
+AGENTS.md
+CLAUDE.md
+walkthrough.md
+concept_vs_codebase.md
