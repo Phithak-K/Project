@@ -6,6 +6,8 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { OrdersDeliveryService, calculateHaversineDistance } from './orders-delivery.service';
+import { OrdersDeliveryRoutingService } from './orders-delivery-routing.service';
+import { OrdersDeliverySettlementService } from './orders-delivery-settlement.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { OrderStatus, Prisma } from '@prisma/client';
@@ -46,6 +48,8 @@ describe('OrdersDeliveryService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         OrdersDeliveryService,
+        OrdersDeliveryRoutingService,
+        OrdersDeliverySettlementService,
         { provide: PrismaService, useValue: mockPrismaService },
         { provide: EventEmitter2, useValue: mockEventEmitter },
       ],
