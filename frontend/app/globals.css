@@ -60,8 +60,6 @@
 /* ── 2. BASE ──────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-
 body {
   font-family: var(--font-body);
   font-size: 1rem;
@@ -76,7 +74,6 @@ body {
 
 /* ── 3. TYPOGRAPHY UTILITIES ──────────────────── */
 .sp-font-display { font-family: var(--font-display); }
-.sp-font-body    { font-family: var(--font-body); }
 
 /* Fluid type scale */
 .sp-text-hero { font-size: clamp(2.8rem, 7vw + 0.5rem, 5.5rem); line-height: 0.95; letter-spacing: -0.04em; }
@@ -96,12 +93,6 @@ body {
 .sp-container {
   width: min(100% - 2.5rem, 1220px);
   margin: 0 auto;
-}
-
-.sp-page-dark {
-  min-height: 100vh;
-  background: var(--n-900);
-  color: var(--n-50);
 }
 
 /* Auth: split-screen layout */
@@ -145,6 +136,9 @@ body {
 
 /* ── DRIVER NIGHT MODE ── */
 html.driver-dark {
+  --brand-50: rgba(242, 90, 25, 0.14);
+  --brand-100: rgba(242, 90, 25, 0.24);
+  --brand-200: rgba(242, 90, 25, 0.35);
   --n-50: #1a1a1a;
   --n-100: #242424;
   --n-150: #2a2a2a;
@@ -157,6 +151,14 @@ html.driver-dark {
   --n-800: #e6e6e6;
   --n-900: #f5f5f5;
   --surface: #121212;
+  --success-bg: rgba(34, 197, 94, 0.15);
+  --success-text: #4ade80;
+  --error-bg: rgba(239, 68, 68, 0.15);
+  --error-text: #f87171;
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --warning-text: #fbbf24;
+  --info-bg: rgba(59, 130, 246, 0.15);
+  --info-text: #60a5fa;
 }
 
 html.driver-dark .sp-page {
@@ -191,19 +193,6 @@ html.driver-dark .sp-input {
   height: 60px;
   background: var(--n-900);
   border-bottom: 1px solid var(--n-150);
-}
-
-.sp-nav-dark {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 1.5rem;
-  height: 60px;
-  background: var(--n-900);
-  border-bottom: 1px solid var(--n-800);
 }
 
 .sp-logo {
@@ -249,11 +238,7 @@ html.driver-dark .sp-input {
   -webkit-appearance: none;
 }
 .sp-input::placeholder { color: var(--n-400); }
-.sp-input:focus {
-  border-color: var(--brand-500);
-  background: #ffffff;
-  box-shadow: 0 0 0 3px var(--brand-50);
-}
+
 .sp-input:disabled {
   background: var(--n-100);
   color: var(--n-400);
@@ -428,20 +413,6 @@ html.driver-dark .sp-input {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
-.sp-card-dark {
-  background: var(--n-850);
-  border: 1px solid var(--n-800);
-  border-radius: 1rem;
-  padding: 1.5rem;
-}
-
-.sp-card-brand-strip {
-  height: 3px;
-  background: var(--brand-500);
-  border-radius: 9999px;
-  margin-bottom: 1rem;
-}
-
 /* ── 9. STATUS BADGES ─────────────────────────── */
 .sp-badge {
   display: inline-flex;
@@ -461,26 +432,6 @@ html.driver-dark .sp-input {
 .sp-badge-cancelled { background: var(--error-bg);    color: var(--error-text); }
 
 /* ── 10. TABLE ────────────────────────────────── */
-.sp-table { width: 100%; border-collapse: collapse; }
-.sp-thead { background: var(--n-50); }
-.sp-th {
-  padding: 0.75rem 1.5rem;
-  text-align: left;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--n-400);
-  white-space: nowrap;
-}
-.sp-td {
-  padding: 0.875rem 1.5rem;
-  font-size: 0.875rem;
-  color: var(--n-700);
-  border-top: 1px solid var(--n-100);
-}
-.sp-tr { transition: background var(--t-fast); }
-.sp-tr:hover .sp-td { background: var(--n-50); }
 
 /* ── 11. ALERTS ───────────────────────────────── */
 .sp-alert {
@@ -531,12 +482,7 @@ html.driver-dark .sp-input {
 }
 
 /* ── 13. EMPTY STATE ──────────────────────────── */
-.sp-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 4rem 2rem;
-}
+
 .sp-empty-centered {
   display: flex;
   flex-direction: column;
@@ -599,20 +545,6 @@ html.driver-dark .sp-input {
 }
 
 /* ── 17. STAT BLOCK ───────────────────────────── */
-.sp-stat-number {
-  font-family: var(--font-display), 'Fraunces', Georgia, serif;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--n-900);
-}
-.sp-stat-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--n-400);
-  margin-top: 0.25rem;
-}
 
 /* ── 18. TRACKING TIMELINE ────────────────────── */
 .sp-timeline { display: flex; flex-direction: column; }
@@ -644,27 +576,6 @@ html.driver-dark .sp-input {
 }
 
 /* ── 19. CHAT WIDGET ──────────────────────────── */
-.sp-chat-bubble {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 50;
-}
-.sp-chat-btn {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--n-900);
-  color: var(--n-50);
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 24px rgba(36, 28, 22, 0.25);
-  transition: background var(--t-fast), transform var(--t-fast);
-}
-.sp-chat-btn:hover { background: var(--brand-600); transform: scale(1.06); }
 
 .sp-chat-panel {
   position: fixed;
@@ -682,14 +593,6 @@ html.driver-dark .sp-input {
   overflow: hidden;
   transform-origin: bottom right;
   animation: sp-chat-in var(--t-base) var(--ease-expo) both;
-}
-.sp-chat-panel-full {
-  position: fixed;
-  inset: 0;
-  border-radius: 0;
-  max-width: 100%;
-  bottom: 0;
-  right: 0;
 }
 
 @keyframes sp-chat-in {
@@ -770,13 +673,6 @@ html.driver-dark .sp-input {
 .sp-animate-d1 { animation: sp-in var(--t-slow) var(--ease-expo) 80ms both; }
 .sp-animate-d2 { animation: sp-in var(--t-slow) var(--ease-expo) 160ms both; }
 .sp-animate-d3 { animation: sp-in var(--t-slow) var(--ease-expo) 240ms both; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
 
 /* ── Beginner guide ─────────────────────────── */
 .guide-shell { min-height: 100vh; color: #17191f; background: #fffdfa; }
@@ -871,7 +767,7 @@ body {
     var(--surface);
 }
 
-.sp-nav, .sp-nav-dark {
+.sp-nav {
   height: 68px;
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
@@ -888,12 +784,6 @@ body {
   border-radius: var(--radius-md);
   background: var(--surface-raised);
   box-shadow: 0 1px 2px rgba(36,28,22,0.04), 0 12px 35px rgba(36,28,22,0.055);
-}
-
-.sp-card-dark {
-  border-radius: var(--radius-md);
-  background: linear-gradient(145deg, #20232b, #111318);
-  box-shadow: 0 18px 45px rgba(17,19,24,0.18);
 }
 
 .sp-input, .sp-input-otp {
@@ -937,23 +827,6 @@ body {
 .sp-page-loading > * { position: relative; }
 
 /* Dark portal contrast — muted labels must remain readable on near-black cards. */
-.sp-page-dark [style*="color: var(--n-600)"] { color: #aaa39d !important; }
-.sp-page-dark [style*="color: var(--n-700)"] { color: #817b76 !important; }
-.sp-page-dark [style*="color: var(--n-500)"] { color: #bdb6b0 !important; }
-.sp-page-dark .sp-card-dark {
-  color: #f8f5f2;
-  border-color: rgba(255,255,255,.10);
-  background: linear-gradient(145deg, #211d1d, #151313);
-}
-.sp-page-dark .sp-btn-ghost {
-  background: rgba(255,255,255,.035);
-  border-color: rgba(255,255,255,.16) !important;
-}
-.sp-page-dark .sp-btn-ghost:hover {
-  color: white !important;
-  background: rgba(255,255,255,.09);
-  border-color: rgba(255,255,255,.28) !important;
-}
 
 /* Auth portals */
 .sp-auth-wrap { background: var(--surface); }
@@ -1226,8 +1099,7 @@ body {
   .landing-footer { flex-direction: column; align-items: flex-start; }
   .sp-auth-form-panel { padding: 1rem; }
   .sp-auth-form-panel > div { padding: 1.25rem; border-radius: 20px; }
-  .sp-nav, .sp-nav-dark { height: 62px; }
-  .sp-table { min-width: 720px; }
+
   .sp-card { padding: 1.15rem; }
 }
 
@@ -1250,25 +1122,9 @@ html { scroll-behavior: smooth; }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
 /* ── Cards: depth + gentle hover lift ── */
-.sp-card {
-  box-shadow: var(--sp-shadow-sm);
-  transition: box-shadow var(--t-base) var(--ease-quart),
-              transform  var(--t-base) var(--ease-quart);
-}
-.sp-card:hover {
-  box-shadow: var(--sp-shadow-md);
-  transform: translateY(-2px);
-}
 
 /* ── Primary / Brand buttons: gradient + shadow + lift ── */
-.sp-btn-primary,
-.sp-btn-brand {
-  background: linear-gradient(180deg, var(--brand-400), var(--brand-600));
-  box-shadow: var(--sp-shadow-brand);
-  transition: background var(--t-fast),
-              transform  var(--t-fast) var(--ease-quart),
-              box-shadow var(--t-base) var(--ease-quart);
-}
+
 .sp-btn-primary:hover,
 .sp-btn-brand:hover {
   background: linear-gradient(180deg, var(--brand-500), var(--brand-700));
@@ -1277,15 +1133,9 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 .sp-btn-primary:active,
 .sp-btn-brand:active { transform: translateY(0) scale(0.98); }
-.sp-btn-primary:disabled,
-.sp-btn-brand:disabled { background: var(--n-300); box-shadow: none; transform: none; }
 
 /* ── Ghost button: subtle lift ── */
-.sp-btn-ghost {
-  transition: background var(--t-fast), border-color var(--t-fast),
-              transform var(--t-fast) var(--ease-quart),
-              box-shadow var(--t-base) var(--ease-quart);
-}
+
 .sp-btn-ghost:hover { transform: translateY(-1px); box-shadow: var(--sp-shadow-sm); }
 
 /* ── Nav: frosted-glass ── */
@@ -1293,11 +1143,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   background: rgba(255, 255, 255, 0.80);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-}
-.sp-nav-dark {
-  background: rgba(20, 18, 16, 0.82);
-  backdrop-filter: saturate(160%) blur(12px);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
 }
 
 /* ── Inputs: smoother focus glow ── */
@@ -1314,11 +1159,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 
 /* ── Accessible focus ring (keyboard nav) ── */
-:focus-visible {
-  outline: 2px solid var(--brand-500);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
 
 /* ── Custom scrollbar ── */
 * { scrollbar-width: thin; scrollbar-color: var(--n-200) transparent; }
@@ -1357,32 +1197,30 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 
 /* ── 23. PRINT (PDF) STYLES ──────────────────────── */
-.sp-print-header { display: none; }
 
 @media print {
   body {
     background: white !important;
     color: black !important;
   }
-  .sp-page, .sp-page-dark { background: white !important; }
+  .sp-page { background: white !important; }
   .sp-nav, .sp-no-print { display: none !important; }
   .sp-container { padding-top: 0 !important; }
-  .sp-print-header { display: block !important; }
-  
+
   /* Make cards look good in print */
-  .sp-card { 
+  .sp-card {
     border: 1px solid #ddd !important;
     box-shadow: none !important;
     page-break-inside: avoid;
     break-inside: avoid;
   }
-  
+
   /* Reset layout constraints to use full A4 width */
   main {
     max-width: 100% !important;
     margin: 0 !important;
   }
-  
+
   /* Hide all box shadows */
   * { box-shadow: none !important; }
 }
@@ -1394,11 +1232,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 */
 
 /* Stat block หลัก — ไม่มีกรอบ ปล่อยตัวเลขวางบนพื้นหลัง */
-.sp-stat-block {
-  padding: 0;
-  border-left: 2px solid var(--brand-500);
-  padding-left: 1.25rem;
-}
 
 /* ตัวเลขสถิติขนาดใหญ่ (Modular Scale — fluid) */
 .sp-stat-number {
@@ -1422,13 +1255,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 
 /* Unit suffix เช่น "งาน", "บาท" */
-.sp-stat-unit {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--n-600);
-  margin-left: 0.25rem;
-  vertical-align: baseline;
-}
 
 /* Grid layout สำหรับ KPI row */
 .sp-kpi-row {
@@ -1465,7 +1291,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 
 /* Amber accent สำหรับตัวเลขสำคัญ (COD, Warning) */
-.sp-stat-number.amber { color: oklch(73% 0.19 50); }
 
 /* Section divider แทนการใช้ Card */
 .sp-section-divider {
@@ -1596,11 +1421,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 }
 
 /* Danger/cancel touch target */
-.sp-btn-touch-danger {
-  background-color: oklch(45% 0.22 25);
-  color: #ffffff;
-}
-.sp-btn-touch-danger:hover  { background-color: oklch(40% 0.24 25); }
 
 /* Neutral secondary touch */
 .sp-btn-touch-ghost {
@@ -1629,9 +1449,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   .sp-kpi-row {
     grid-template-columns: repeat(2, 1fr);
   }
-  .sp-kpi-row > * + * {
-    padding-left: 1rem;
-  }
+
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1703,10 +1521,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   to {
     opacity: 1;
   }
-}
-
-.sp-page-enter {
-  animation: sp-page-enter 0.4s ease-out both;
 }
 
 /* ══════════════════════════════════════════════════════
@@ -1853,7 +1667,6 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   border: 1.5px solid #fca5a5;
 }
 
-
 /* ══════════════════════════════════════════════════════
    31. SWIFTPATH UI v4 — UNIFIED SURFACE & MOTION
    จุดประสงค์: รวมสไตล์ที่กระจัดกระจายจากหลาย pass ให้เป็นชุดเดียว
@@ -1997,8 +1810,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .sp-btn-danger:hover { background: var(--error-bg); }
 .sp-btn-touch,
 .sp-btn-touch-full,
-.sp-btn-touch-ghost,
-.sp-btn-touch-danger { border-radius: var(--r-field); }
+.sp-btn-touch-ghost { border-radius: var(--r-field); }
 
 /* กดแล้วรู้สึกได้ + ไม่มีกล่องไฮไลต์สีฟ้าบนมือถือ */
 button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
@@ -2017,8 +1829,6 @@ button:disabled { cursor: not-allowed; }
   border-color: rgba(242, 90, 25, .22);
   transform: translateY(-3px);
 }
-.sp-card-dark { border-radius: var(--r-card); }
-.sp-card-brand-strip { background: var(--grad-brand); }
 
 /* ── 31.5 NAV — เงาโผล่เมื่อเลื่อนหน้าลง ──────────── */
 .sp-nav { transition: box-shadow .3s var(--ease-soft), background .3s var(--ease-soft); }
@@ -2100,13 +1910,7 @@ button:disabled { cursor: not-allowed; }
 }
 
 /* ── 31.10 ตาราง — ไฮไลต์แถวพร้อมแถบสีด้านซ้าย ──── */
-.sp-tr, .sp-table tbody tr {
-  transition: background .18s var(--ease-soft), box-shadow .18s var(--ease-soft);
-}
-.sp-table tbody tr:hover {
-  background: rgba(242, 90, 25, .045);
-  box-shadow: inset 3px 0 0 var(--brand-solid);
-}
+
 .sp-table-industrial tbody tr:hover { box-shadow: inset 3px 0 0 var(--brand-solid); }
 
 /* ── 31.11 SKELETON — เงาวิ่งสำหรับสถานะกำลังโหลด ── */
@@ -2188,15 +1992,11 @@ html.driver-dark .sp-page textarea.sp-input {
   box-shadow: none;
 }
 html.driver-dark .sp-card:hover { border-color: rgba(242, 90, 25, .4) !important; }
-html.driver-dark .sp-btn-ghost:hover:not(:disabled) {
-  background: var(--n-100);
-  color: var(--n-900);
-}
+
 html.driver-dark .sp-skeleton { background: var(--n-200); }
 html.driver-dark .sp-skeleton::after {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .10), transparent);
 }
-html.driver-dark .sp-table tbody tr:hover { background: rgba(242, 90, 25, .1); }
 
 /* ── 31.19 ลดการเคลื่อนไหว / โหมดพิมพ์ ───────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -2238,9 +2038,7 @@ html.driver-dark .sp-table tbody tr:hover { background: rgba(242, 90, 25, .1); }
 /* ── 31.21 NAV ITEMS — กดโดนนิ้ว + มีปฏิกิริยาตอน hover ──
    เดิมปุ่มไอคอนบน nav บางตัวมีขนาดจริงแค่ 16–31px ซึ่งเล็กเกินกว่าจะกดบนมือถือ */
 .sp-nav button,
-.sp-nav a:not(.sp-logo):not(.sp-logo-dark),
-.sp-nav-dark button,
-.sp-nav-dark a:not(.sp-logo):not(.sp-logo-dark) {
+.sp-nav a:not(.sp-logo):not(.sp-logo-dark) {
   min-height: 38px;
   min-width: 38px;
   display: inline-flex;
@@ -2256,19 +2054,12 @@ html.driver-dark .sp-table tbody tr:hover { background: rgba(242, 90, 25, .1); }
   background: rgba(242, 90, 25, .09);
   color: var(--brand-700);
 }
-.sp-nav-dark button:hover:not(:disabled),
-.sp-nav-dark a:not(.sp-logo):not(.sp-logo-dark):hover {
-  background: rgba(255, 255, 255, .09);
-  color: #fff;
-}
-.sp-nav button:active:not(:disabled),
-.sp-nav-dark button:active:not(:disabled) { transform: scale(.94); }
+
+.sp-nav button:active:not(:disabled) { transform: scale(.94); }
 
 @media (max-width: 640px) {
   .sp-nav button,
-  .sp-nav a:not(.sp-logo):not(.sp-logo-dark),
-  .sp-nav-dark button,
-  .sp-nav-dark a:not(.sp-logo):not(.sp-logo-dark) {
+  .sp-nav a:not(.sp-logo):not(.sp-logo-dark) {
     min-height: 42px;
     min-width: 42px;
   }
@@ -2291,8 +2082,6 @@ html.driver-dark .sp-table tbody tr:hover { background: rgba(242, 90, 25, .1); }
 
 /* ต้องมี selector อ้างถึง keyframes เหล่านี้ใน CSS ด้วย
    ไม่งั้น Tailwind v4 จะตัดทิ้งตอน build (เพราะมองไม่เห็นการใช้งานใน inline style ของ TSX) */
-.sp-pulse   { animation: pulse 2s var(--ease-soft) infinite; }
-.sp-fade-in { animation: fade-in .3s var(--ease-soft) both; }
 
 /* ══════════════════════════════════════════════════════
    32. NIGHT MODE — ปุ่มโครง (ghost) ต้องมองเห็น
@@ -2490,23 +2279,22 @@ form > .sp-input-wrap { min-width: 0; }
 
 /* ── 34.2 NAV ล้นจอ ───────────────────────────────────
    หน้าแรกคนขับ: กลุ่มปุ่มขวามือกว้าง 404px ในแถบ 527px → ล้น 37px */
-.sp-nav, .sp-nav-dark { gap: .5rem; }
-.sp-nav > *, .sp-nav-dark > * { min-width: 0; }
+.sp-nav { gap: .5rem; }
+.sp-nav > * { min-width: 0; }
 @media (max-width: 760px) {
-  .sp-nav, .sp-nav-dark {
+  .sp-nav {
     flex-wrap: wrap;
     height: auto;
     min-height: 56px;
     padding-block: .45rem;
     row-gap: .4rem;
   }
-  .sp-nav > div, .sp-nav-dark > div { flex-wrap: wrap; justify-content: flex-end; }
+  .sp-nav > div { flex-wrap: wrap; justify-content: flex-end; }
 }
 
 /* ── 34.3 ปุ่มไอคอนบน nav ให้เป็นวงกลมเหมือนที่อื่น ──
    (.sp-nav button มี specificity สูงกว่า .sp-btn-icon จึงต้องระบุคู่กัน) */
-.sp-nav .sp-btn-icon,
-.sp-nav-dark .sp-btn-icon { border-radius: 50%; }
+.sp-nav .sp-btn-icon { border-radius: 50%; }
 
 /* ── 34.4 ปุ่มสลับการมองเห็นรหัสผ่าน — เดิม 16×16px ── */
 .sp-input-toggle {
@@ -2578,18 +2366,6 @@ form > .sp-input-wrap { min-width: 0; }
 }
 
 /* แถบแบรนด์บนหัวการ์ดมีแสงไหลผ่าน */
-.sp-card-brand-strip {
-  position: relative;
-  overflow: hidden;
-}
-.sp-card-brand-strip::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
-  transform: translateX(-100%);
-  animation: sp-sweep 2.6s var(--ease-soft) infinite;
-}
 
 /* badge ขยับรับเมื่อชี้ */
 .sp-badge:hover { transform: translateY(-1px) scale(1.03); }
@@ -2615,7 +2391,7 @@ html.driver-dark .sp-input:-webkit-autofill {
 
 @media (prefers-reduced-motion: reduce) {
   .sp-stat-number { animation: none !important; }
-  .sp-card-brand-strip::after { animation: none !important; }
+
   .sp-badge:hover { transform: none !important; }
 }
 
@@ -2625,9 +2401,8 @@ html.driver-dark .sp-input:-webkit-autofill {
 
 /* ── 37.1 .sp-animate-d4 / d5 ถูกใช้ในหน้า Admin แต่ไม่เคยมีนิยาม ──
    ผลคือการ์ดใบนั้นโผล่ทันทีขณะที่ใบอื่นค่อย ๆ เลื่อนเข้า */
-.sp-animate-d4, .sp-animate-d5 { animation: sp-rise var(--t-slow) var(--ease-expo) both; }
+.sp-animate-d4 { animation: sp-rise var(--t-slow) var(--ease-expo) both; }
 .sp-animate-d4 { animation-delay: 240ms; }
-.sp-animate-d5 { animation-delay: 300ms; }
 
 /* ── 37.2 ปุ่มแชร์ LINE — ขาวบน #06c755 วัดได้ 2.26:1 อ่านยาก ── */
 .sp-btn-line {
@@ -2642,7 +2417,6 @@ html.driver-dark .sp-input:-webkit-autofill {
 }
 
 /* ── 37.3 ลิงก์ไอคอนในตาราง — เดิมเป็นเป้าขนาด 18px ── */
-.sp-table td a,
 .sp-table-industrial td a,
 .sp-table-wrap td a {
   display: inline-flex;
@@ -2662,8 +2436,7 @@ html.driver-dark .sp-input:-webkit-autofill {
 .landing-footer { color: #6b635d; }
 
 /* ── 37.5 ตัวเลขเขียวขนาดเล็กใน mockup หน้าแรก (10px, 3.18:1) ── */
-.landing-visual-stats small,
-.landing-visual-live { color: #12864b; }
+.landing-visual-stats small { color: #12864b; }
 
 /* ══════════════════════════════════════════════════════
    38. ADMIN DASHBOARD — ZERO INLINE STYLES
@@ -2955,4 +2728,25 @@ html.driver-dark .sp-input:-webkit-autofill {
   text-transform: uppercase;
 }
 .adm-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── DRIVER MOBILE BOTTOM NAVIGATION BAR ── */
+.sp-driver-bottom-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+
+html.driver-dark .sp-driver-bottom-nav {
+  background: rgba(18, 18, 18, 0.92);
+  border-top-color: var(--n-200) !important;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 639px) {
+  body:has(.sp-driver-bottom-nav) .sp-page {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
 

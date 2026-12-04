@@ -23,6 +23,10 @@ friends-papers/
 slides_assets/
 *.png
 
+# Logs & Error outputs
+*_error.txt
+*.log
+
 # Internal AI notes & docs
 AGENTS.md
 CLAUDE.md
